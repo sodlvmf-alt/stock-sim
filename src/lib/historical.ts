@@ -65,6 +65,20 @@ export function getAvailableDates(symbol: HistoricalSymbol): string[] {
   return Object.keys(symbol.prices).sort();
 }
 
+export function getChartDataInRange(
+  symbol: HistoricalSymbol,
+  buyDate: string,
+  endDate: string,
+): { date: string; price: number }[] {
+  const dates = getAvailableDates(symbol).filter(
+    (d) => d >= buyDate && d <= endDate,
+  );
+  return dates.map((date) => ({
+    date,
+    price: symbol.prices[date],
+  }));
+}
+
 export type HistoricalSimResult = {
   symbol: string;
   name: string;

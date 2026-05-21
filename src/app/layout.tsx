@@ -21,18 +21,23 @@ export const metadata: Metadata = {
     template: "%s · FomoSim",
   },
   description:
-    "가상머니 1,000만 원으로 연습하는 주식 모의투자. 과거 구간 수익 시뮬레이션, 수익률 랭킹. 교육용 무료 서비스.",
+    "무료 주식 모의투자·종목 연습 시뮬레이터. 가상머니 매매, 차트, 과거 구간 수익 계산. 주식추천·투자권유 아님, 교육용.",
   keywords: [
+    "주식",
+    "종목",
     "모의투자",
     "주식 시뮬레이터",
     "모의투자 게임",
-    "FOMO",
+    "주식 연습",
     "가상투자",
-    "TSLL 시뮬레이션",
+    "FOMO",
+    "TSLL",
+    "주식 차트",
   ],
   openGraph: {
-    title: "FomoSim · 무료 모의투자 시뮬레이터",
-    description: "가상머니로 연습하는 주식 모의투자 · 과거 시뮬레이션",
+    title: "FomoSim · 무료 주식 모의투자 시뮬레이터",
+    description:
+      "주식·종목 모의투자 연습, 차트, 과거 시뮬레이션. 교육용 무료 서비스.",
     url: siteUrl,
     siteName: "FomoSim",
     locale: "ko_KR",

@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PriceChart from "@/components/PriceChart";
 import {
   formatUSD,
   getAvailableDates,
+  getChartDataInRange,
   getSymbol,
   HISTORICAL_SYMBOLS,
   runHistoricalSimulation,
@@ -26,6 +28,10 @@ export default function HistoricalSim() {
     () => (stock ? getAvailableDates(stock) : []),
     [stock],
   );
+  const chartData = useMemo(() => {
+    if (!stock || !buyDate || !endDate || buyDate > endDate) return [];
+    return getChartDataInRange(stock, buyDate, endDate);
+  }, [stock, buyDate, endDate]);
 
   function handleSymbolChange(next: string) {
     setSymbol(next);
@@ -123,6 +129,20 @@ export default function HistoricalSim() {
         >
           시뮬레이션 실행
         </button>
+
+        {chartData.length > 0 && (
+          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="mb-2 text-sm font-semibold text-slate-700">
+              기간별 가격 차트 (USD)
+            </h3>
+            <PriceChart
+              data={chartData}
+              currency="USD"
+              buyDate={buyDate}
+              endDate={endDate}
+            />
+          </div>
+        )}
       </section>
 
       {error && (

@@ -8,6 +8,7 @@ import {
   sellOneShare,
   type Holdings,
 } from "@/lib/portfolio";
+import PriceChart from "@/components/PriceChart";
 import {
   formatKRW,
   formatPercent,
@@ -34,7 +35,12 @@ export default function LiveTrading() {
   const [holdings, setHoldings] = useState<Holdings>({});
   const [rankings, setRankings] = useState<RankingEntry[]>([]);
   const [rankingEnabled, setRankingEnabled] = useState(false);
+  const [chartCode, setChartCode] = useState(STOCKS[0]?.code ?? "");
   const [message, setMessage] = useState<string | null>(null);
+
+  const chartStock = STOCKS.find((s) => s.code === chartCode) ?? STOCKS[0];
+  const liveChartData =
+    chartStock?.history7d.map((d) => ({ date: d.date, price: d.price })) ?? [];
 
   const stockValue = useMemo(() => calcStockValue(holdings), [holdings]);
   const totalAssets = cash + stockValue;
@@ -257,12 +263,35 @@ export default function LiveTrading() {
             })}
           </ul>
         )}
-      </section>
+        </section>
 
-      <section
-        className="flex h-24 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500"
-        aria-label="광고 배너 자리"
-      >
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">종목 가격 차트 (최근 7일)</h2>
+            <select
+              value={chartCode}
+              onChange={(e) => setChartCode(e.target.value)}
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+            >
+              {STOCKS.map((s) => (
+                <option key={s.code} value={s.code}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="mt-3">
+            <PriceChart data={liveChartData} currency="KRW" height={260} />
+          </div>
+          <p className="mt-2 text-xs text-slate-400">
+            예시 데이터 · 실시간 시세 API 연동 전
+          </p>
+        </section>
+
+        <section
+          className="flex h-24 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500"
+          aria-label="광고 배너 자리"
+        >
         광고 배너 자리 (AdSense 연동 예정)
       </section>
 

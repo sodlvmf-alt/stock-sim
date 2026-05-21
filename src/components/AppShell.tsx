@@ -3,6 +3,7 @@
 import { useState } from "react";
 import HistoricalSim from "@/components/HistoricalSim";
 import LiveTrading from "@/components/LiveTrading";
+import SeoIntro from "@/components/SeoIntro";
 
 type Tab = "live" | "historical";
 
@@ -58,6 +59,7 @@ export default function AppShell() {
       <main className="mx-auto max-w-5xl px-4 py-6">
         <div className="rounded-b-2xl rounded-tr-2xl bg-slate-100 p-4 text-slate-900 shadow-xl sm:p-6">
           {tab === "live" ? <LiveTrading /> : <HistoricalSim />}
+          <SeoIntro />
         </div>
       </main>
     </div>
